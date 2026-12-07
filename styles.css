@@ -204,6 +204,64 @@ a { color: inherit; text-decoration: none; }
   background: rgba(255, 209, 102, .12); color: var(--accent); margin-bottom: 8px;
 }
 
+/* 浣熊團隊 */
+.team-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 30px 24px; padding-top: 10px;
+}
+.member {
+  position: relative; margin: 0; cursor: pointer;
+  background: #f7f5f0; padding: 10px 10px 0; border-radius: 6px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .45);
+  transform: rotate(var(--r, -2deg));
+  transition: transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.member:nth-child(2n) { --r: 2.5deg; }
+.member:nth-child(3n) { --r: -1deg; }
+.member:hover, .member:focus-visible { transform: rotate(0) translateY(-8px) scale(1.04); outline: none; }
+.member::before {
+  content: ""; position: absolute; top: -10px; left: 50%; width: 70px; height: 22px; z-index: 2;
+  transform: translateX(-50%) rotate(-4deg);
+  background: repeating-linear-gradient(90deg, rgba(43,47,54,.85) 0 12px, rgba(154,160,168,.85) 12px 24px);
+}
+.member-photo { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 2px; }
+.member-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.member:hover .member-photo img { transform: scale(1.08); }
+.member-photo::after {
+  /* 對話泡泡 */
+  content: attr(data-quote); position: absolute; inset: auto 8px 8px 8px;
+  background: rgba(20, 23, 28, .9); color: var(--accent); font-size: .88rem; line-height: 1.5;
+  padding: 10px 12px; border-radius: 12px;
+  opacity: 0; transform: translateY(12px); transition: opacity .25s, transform .25s;
+}
+.member.talk .member-photo::after { opacity: 1; transform: none; }
+.member figcaption { color: #2b2f36; text-align: center; padding: 10px 4px 14px; line-height: 1.4; }
+.member figcaption strong { display: block; font-size: 1.02rem; }
+.member figcaption span { font-size: .82rem; color: #6f757d; }
+
+/* 角落偷看的浣熊 */
+.peek {
+  position: fixed; right: 26px; bottom: -80px; z-index: 60;
+  width: 76px; height: 76px; padding: 0; border: 3px solid var(--accent); border-radius: 50%;
+  background: var(--card); cursor: pointer; box-shadow: var(--shadow);
+  transition: bottom .45s cubic-bezier(.3,1.6,.5,1);
+}
+.peek.show { bottom: 24px; }
+.peek img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.peek:hover img { animation: sniff .5s ease-in-out 2; }
+@keyframes sniff { 50% { transform: scale(1.12); } }
+.peek-bubble {
+  position: absolute; right: 86px; bottom: 18px; white-space: nowrap;
+  background: var(--accent); color: #1b1d21; font-weight: 700; font-size: .85rem;
+  padding: 6px 12px; border-radius: 12px; pointer-events: none;
+  opacity: 0; transform: translateX(8px); transition: opacity .25s, transform .25s;
+}
+.peek-bubble::after {
+  content: ""; position: absolute; right: -6px; top: 50%; translate: 0 -50%;
+  border: 6px solid transparent; border-right: 0; border-left-color: var(--accent);
+}
+.peek:hover .peek-bubble, .peek:focus-visible .peek-bubble { opacity: 1; transform: none; }
+
 /* 技能（尾巴條紋進度條） */
 .skills { display: grid; gap: 22px; max-width: 760px; }
 .skill span { display: flex; justify-content: space-between; margin-bottom: 6px; }
