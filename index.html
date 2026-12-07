@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小浣熊工作室｜作品集</title>
+  <meta name="description" content="浣熊主題作品展示網站：設計、插畫與網頁開發作品集。" />
+  <link rel="icon" href="images/raccoon-tongue.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 導覽列 -->
+  <header class="nav">
+    <a href="#top" class="logo" aria-label="回到頂端">
+      <img src="images/raccoon-tongue.jpg" alt="" class="logo-icon" />
+      <span>小浣熊工作室</span>
+    </a>
+    <button class="nav-toggle" aria-label="開啟選單" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="#about">關於</a>
+      <a href="#works">作品</a>
+      <a href="#skills">技能</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 主視覺 -->
+    <section class="hero">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="moon" aria-hidden="true"></div>
+      <div class="hero-text">
+        <p class="eyebrow">夜行性創作者 · 作品集</p>
+        <h1>在月光下<br /><span class="highlight">翻找</span>好點子</h1>
+        <p class="lead">我是一隻熱愛收集靈感的浣熊。把城市裡被遺忘的碎片，洗乾淨、重新組合，變成有溫度的設計與程式。</p>
+        <div class="hero-actions">
+          <a href="#works" class="btn btn-primary">看看我的寶藏</a>
+          <a href="#contact" class="btn btn-ghost">打個招呼</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <figure class="polaroid polaroid-main">
+          <img src="images/raccoon-baby.jpg" alt="趴在木板上探頭的小浣熊" />
+          <figcaption>今天也在偷看你 👀</figcaption>
+        </figure>
+        <figure class="polaroid polaroid-sub">
+          <img src="images/raccoon-tongue.jpg" alt="吐舌頭的浣熊特寫" />
+          <figcaption>略略略～</figcaption>
+        </figure>
+        <span class="sticker" aria-hidden="true">⭐</span>
+      </div>
+    </section>
+
+    <!-- 關於 -->
+    <section id="about" class="section">
+      <h2 class="section-title"><span>01</span>關於我</h2>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>🦝 我是誰</h3>
+          <p>浣熊阿嗚，一名獨立設計師與前端工程師。白天睡覺、晚上創作，專長是把雜亂的需求整理成簡潔好用的介面。</p>
+        </div>
+        <div class="about-card">
+          <h3>🌙 工作哲學</h3>
+          <p>每樣東西都值得被「洗一洗」再仔細端詳。我相信細節、重視可用性，並且永遠對新東西保持好奇。</p>
+        </div>
+        <div class="about-card stats">
+          <div><strong data-count="48">0</strong><span>完成專案</span></div>
+          <div><strong data-count="7">0</strong><span>年經驗</span></div>
+          <div><strong data-count="1200">0</strong><span>杯夜間咖啡</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 作品 -->
+    <section id="works" class="section">
+      <h2 class="section-title"><span>02</span>精選作品</h2>
+      <div class="filters" role="tablist">
+        <button class="filter active" data-filter="all">全部</button>
+        <button class="filter" data-filter="web">網頁</button>
+        <button class="filter" data-filter="brand">品牌</button>
+        <button class="filter" data-filter="illus">插畫</button>
+      </div>
+      <div class="works-grid" id="worksGrid"></div>
+    </section>
+
+    <!-- 技能 -->
+    <section id="skills" class="section">
+      <h2 class="section-title"><span>03</span>技能尾巴</h2>
+      <p class="section-sub">每一圈條紋，都是一項練成的技能。</p>
+      <div class="skills">
+        <div class="skill" style="--lv:92"><span>UI / UX 設計</span><div class="bar"><i></i></div></div>
+        <div class="skill" style="--lv:88"><span>HTML / CSS</span><div class="bar"><i></i></div></div>
+        <div class="skill" style="--lv:80"><span>JavaScript</span><div class="bar"><i></i></div></div>
+        <div class="skill" style="--lv:75"><span>品牌識別</span><div class="bar"><i></i></div></div>
+        <div class="skill" style="--lv:85"><span>數位插畫</span><div class="bar"><i></i></div></div>
+      </div>
+    </section>
+
+    <!-- 聯絡 -->
+    <section id="contact" class="section contact">
+      <h2 class="section-title"><span>04</span>來找我玩</h2>
+      <p class="section-sub">有專案、合作或只是想分享零食？歡迎留言，我通常在午夜回覆。</p>
+      <form class="contact-form" id="contactForm">
+        <label>名字<input type="text" name="name" required placeholder="你的名字" /></label>
+        <label>Email<input type="email" name="email" required placeholder="you@example.com" /></label>
+        <label class="full">訊息<textarea name="message" rows="4" required placeholder="想聊些什麼呢？"></textarea></label>
+        <button type="submit" class="btn btn-primary full">送出訊息 🦝</button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> 小浣熊工作室 · 用爪子與愛手工打造</p>
+  </footer>
+
+  <!-- 作品彈窗 -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" aria-label="關閉">✕</button>
+      <div class="modal-thumb" id="modalThumb"></div>
+      <h3 id="modalTitle"></h3>
+      <p class="modal-tags" id="modalTags"></p>
+      <p id="modalDesc"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
