@@ -86,6 +86,31 @@ toggle.addEventListener("click", () => {
 });
 links.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => links.classList.remove("open")));
 
+// 浣熊團隊：點擊顯示台詞
+document.querySelectorAll(".member").forEach((m) => {
+  m.querySelector(".member-photo").dataset.quote = m.dataset.quote;
+  const toggleTalk = () => {
+    document.querySelectorAll(".member.talk").forEach((o) => o !== m && o.classList.remove("talk"));
+    m.classList.toggle("talk");
+  };
+  m.addEventListener("click", toggleTalk);
+  m.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleTalk(); }
+  });
+});
+
+// 角落偷看的浣熊
+const peek = document.getElementById("peek");
+const peekBubble = document.getElementById("peekBubble");
+const peekLines = ["嗨！要回到上面嗎？", "我聞到你在找作品～", "要帶我去兜風嗎？", "咻——回到頂端！", "有零食嗎？👀"];
+window.addEventListener("scroll", () => {
+  peek.classList.toggle("show", window.scrollY > 500);
+}, { passive: true });
+peek.addEventListener("mouseenter", () => {
+  peekBubble.textContent = peekLines[Math.floor(Math.random() * peekLines.length)];
+});
+peek.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
 // 技能百分比文字
 document.querySelectorAll(".skill").forEach((s) => {
   s.querySelector("span").dataset.lv = s.style.getPropertyValue("--lv") + "%";
@@ -104,7 +129,7 @@ function countUp(el) {
 }
 
 // 捲動進場
-document.querySelectorAll(".section-title, .section-sub, .about-card, .skill, .contact-form")
+document.querySelectorAll(".section-title, .section-sub, .about-card, .skill, .contact-form, .team-grid")
   .forEach((el) => el.classList.add("reveal"));
 
 const io = new IntersectionObserver((entries) => {
