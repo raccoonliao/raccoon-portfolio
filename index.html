@@ -19,6 +19,7 @@
     <nav class="nav-links">
       <a href="#about">關於</a>
       <a href="#works">作品</a>
+      <a href="#team">團隊</a>
       <a href="#skills">技能</a>
       <a href="#contact">聯絡</a>
     </nav>
@@ -84,9 +85,37 @@
       <div class="works-grid" id="worksGrid"></div>
     </section>
 
+    <!-- 團隊 -->
+    <section id="team" class="section">
+      <h2 class="section-title"><span>03</span>浣熊團隊</h2>
+      <p class="section-sub">每一件作品的背後，都有一群認真（但常偷吃）的夥伴。點照片看看他們在想什麼！</p>
+      <div class="team-grid">
+        <figure class="member" tabindex="0" data-quote="這份設計稿……我聞到了靈感的味道。">
+          <div class="member-photo"><img src="images/raccoon-nose.jpg" alt="把鼻子貼近鏡頭的浣熊" loading="lazy" /></div>
+          <figcaption><strong>嗅嗅 Sniffy</strong><span>靈感探勘總監</span></figcaption>
+        </figure>
+        <figure class="member" tabindex="0" data-quote="字距再調 0.5px，我才會簽核。">
+          <div class="member-photo"><img src="images/raccoon-glasses.jpg" alt="戴著眼鏡的浣熊" loading="lazy" /></div>
+          <figcaption><strong>教授 Professor</strong><span>資深審稿熊</span></figcaption>
+        </figure>
+        <figure class="member" tabindex="0" data-quote="先自拍一張，今天的貼文就有了！">
+          <div class="member-photo"><img src="images/raccoon-selfie.jpg" alt="開心吐舌自拍的浣熊" loading="lazy" /></div>
+          <figcaption><strong>咧咧 Selfie</strong><span>社群經理</span></figcaption>
+        </figure>
+        <figure class="member" tabindex="0" data-quote="略略略～改稿？下次一定！">
+          <div class="member-photo"><img src="images/raccoon-tongue.jpg" alt="吐舌頭的浣熊特寫" loading="lazy" /></div>
+          <figcaption><strong>阿嗚 Awoo</strong><span>創意總監（就是我）</span></figcaption>
+        </figure>
+        <figure class="member" tabindex="0" data-quote="我、我可以摸那顆星星嗎？">
+          <div class="member-photo"><img src="images/raccoon-baby.jpg" alt="探頭的小浣熊" loading="lazy" /></div>
+          <figcaption><strong>小豆 Bean</strong><span>實習生</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- 技能 -->
     <section id="skills" class="section">
-      <h2 class="section-title"><span>03</span>技能尾巴</h2>
+      <h2 class="section-title"><span>04</span>技能尾巴</h2>
       <p class="section-sub">每一圈條紋，都是一項練成的技能。</p>
       <div class="skills">
         <div class="skill" style="--lv:92"><span>UI / UX 設計</span><div class="bar"><i></i></div></div>
@@ -99,7 +128,7 @@
 
     <!-- 聯絡 -->
     <section id="contact" class="section contact">
-      <h2 class="section-title"><span>04</span>來找我玩</h2>
+      <h2 class="section-title"><span>05</span>來找我玩</h2>
       <p class="section-sub">有專案、合作或只是想分享零食？歡迎留言，我通常在午夜回覆。</p>
       <form class="contact-form" id="contactForm">
         <label>名字<input type="text" name="name" required placeholder="你的名字" /></label>
@@ -114,6 +143,12 @@
   <footer class="footer">
     <p>© <span id="year"></span> 小浣熊工作室 · 用爪子與愛手工打造</p>
   </footer>
+
+  <!-- 角落偷看的浣熊 -->
+  <button class="peek" id="peek" aria-label="回到頂端">
+    <span class="peek-bubble" id="peekBubble">嗨！要回到上面嗎？</span>
+    <img src="images/raccoon-nose.jpg" alt="" />
+  </button>
 
   <!-- 作品彈窗 -->
   <div class="modal" id="modal" aria-hidden="true">
